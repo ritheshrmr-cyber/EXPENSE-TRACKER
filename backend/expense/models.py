@@ -1,0 +1,20 @@
+from django.db import models
+
+# Create your models here.
+class UserDetail(models.Model):
+    Fullname = models.CharField(max_length=100)
+    Email = models.EmailField(max_length=100,unique=True)
+    Password = models.CharField(max_length=100)
+    RegDate = models.DateTimeField(auto_now_add=True)
+    def __str__(self):
+        return self.Fullname
+
+class Expense(models.Model):
+    UserId =models.ForeignKey(UserDetail,on_delete=models.CASCADE)
+    ExpenseDate = models.DateField(null=True,blank=True)
+    ExpenseItem = models.CharField(max_length=200)
+    ExpenseCost = models.CharField(max_length=200)
+    NoteDate = models.DateTimeField(auto_now_add=True)
+    def __str__(self):
+        return f"{self.ExpenseItem} -{self.ExpenseCost}"
+    
