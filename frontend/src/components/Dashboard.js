@@ -2,6 +2,8 @@ import React, {useState, useEffect} from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import {useNavigate} from 'react-router-dom';
+import './Dashboard.css';
+
 
 const Dashboard = () => {
 	const navigate = useNavigate();
@@ -66,69 +68,116 @@ const Dashboard = () => {
 	}
 
 	return (
-		<div className="container mt-4">
-			<div className="text-center">
-				<h2>Welcome, {userName} !</h2>
-				<p className="text-muted ">Here's your expense overview</p>
+		<div className="dashboard-container">
+			{/* Header Section */}
+			<div className="dashboard-header">
+				<h2>Welcome, {userName} 👋</h2>
+				<p>Here's your expense overview</p>
 			</div>
-			<div className='row g-4'>
-				<div className='col-md-4'>
-				<div className='card bg-primary text-white text-center mb-3' style={{height:'150px'}}>
-						<div className='card-body'>
-						<h5 className='card-title '><i className='fas fa-calendar-day me-2'></i>Today's Expense</h5>	
-							<p className='card-text fs-4'>₹ {todayTotal}</p>	
-					</div>
-					</div>
-					
-				</div>
-				<div className='col-md-4'>
-				<div className='card bg-success text-white text-center' style={{height:'150px'}}>
-						<div className='card-body'>
-						<h5 className='card-title '><i className='fas fa-calendar-day me-2'></i>Yesterday's Expense</h5>	
-							<p className='card-text fs-4'>₹{yesterdayTotal}</p>	
-					</div>
-					</div>
-					
-				</div>
-				<div className='col-md-4'>
-				<div className='card bg-warning text-white text-center' style={{height:'150px'}}>
-						<div className='card-body'>
-						<h5 className='card-title '><i className='fas fa-calendar-day me-2'></i>Weekly Expense</h5>	
-							<p className='card-text fs-4'>₹{last30DaysTotal}</p>	
-					</div>
-					</div>
-					
-				</div>
-				<div className='col-md-4'>
-				<div className='card bg-danger text-white text-center ' style={{height:'150px'}}>
-						<div className='card-body'>
-						<h5 className='card-title '><i className='fas fa-calendar-day me-2'></i>Monthly Expense</h5>	
-							<p className='card-text fs-4'>₹{last7DaysTotal}</p>	
-					</div>
-					</div>
-					
-				</div>
-				<div className='col-md-4'>
-				<div className='card bg-secondary text-white text-center ' style={{height:'150px'}}>
-						<div className='card-body'>
-						<h5 className='card-title '><i className='fas fa-calendar-day me-2'></i>Yearly Expense</h5>	
-							<p className='card-text fs-4'>₹{currentYearTotal}</p>	
-					</div>
-					</div>
-					
-				</div>
-				<div className='col-md-4'>
-				<div className='card bg-info text-white text-center ' style={{height:'150px'}}>
-						<div className='card-body'>
-						<h5 className='card-title '><i className='fas fa-calendar-day me-2'></i>Grand Total</h5>	
-							<p className='card-text fs-4'>₹{grandTotal}</p>	
-					</div>
-					</div>
-					
-				</div>
-				
 
+			{/* Expense Statistics Cards */}
+			<div className="dashboard-grid">
+				{/* Today's Expense Card */}
+				<div className="stat-card">
+					<div className="stat-card-icon">
+						<i className="fas fa-calendar-day"></i>
+					</div>
+					<h3 className="stat-card-title">Today's Expense</h3>
+					<p className="stat-card-amount">₹{todayTotal}</p>
+				</div>
+
+				{/* Yesterday's Expense Card */}
+				<div className="stat-card">
+					<div className="stat-card-icon">
+						<i className="fas fa-history"></i>
+					</div>
+					<h3 className="stat-card-title">Yesterday's Expense</h3>
+					<p className="stat-card-amount">₹{yesterdayTotal}</p>
+				</div>
+
+				{/* Weekly Expense Card */}
+				<div className="stat-card">
+					<div className="stat-card-icon">
+						<i className="fas fa-chart-line"></i>
+					</div>
+					<h3 className="stat-card-title">Weekly Expense</h3>
+					<p className="stat-card-amount">₹{last7DaysTotal}</p>
+				</div>
+
+				{/* Monthly Expense Card */}
+				<div className="stat-card">
+					<div className="stat-card-icon">
+						<i className="fas fa-calendar-alt"></i>
+					</div>
+					<h3 className="stat-card-title">Monthly Expense</h3>
+					<p className="stat-card-amount">₹{last30DaysTotal}</p>
+				</div>
+
+				{/* Yearly Expense Card */}
+				<div className="stat-card">
+					<div className="stat-card-icon">
+						<i className="fas fa-year"></i>
+					</div>
+					<h3 className="stat-card-title">Yearly Expense</h3>
+					<p className="stat-card-amount">₹{currentYearTotal}</p>
+				</div>
+
+				{/* Grand Total Card */}
+				<div className="stat-card">
+					<div className="stat-card-icon">
+						<i className="fas fa-wallet"></i>
+					</div>
+					<h3 className="stat-card-title">Grand Total</h3>
+					<p className="stat-card-amount">₹{grandTotal}</p>
+				</div>
 			</div>
+
+			{/* Action Cards Section */}
+			<div className="action-cards-section">
+				<h3 className="action-cards-title">Quick Actions</h3>
+				<div className="action-cards-grid">
+					{/* Add Expense Card */}
+					<button 
+						className="action-card"
+						onClick={() => navigate('/add_expense')}
+						title="Add a new expense"
+					>
+						<div className="action-card-icon">
+							<i className="fas fa-plus-circle"></i>
+						</div>
+						<h4 className="action-card-title">Add Expense</h4>
+						<p className="action-card-subtitle">Create new entry</p>
+					</button>
+
+					{/* Manage Expense Card */}
+					<button 
+						className="action-card"
+						onClick={() => navigate('/manage_expense')}
+						title="Manage your expenses"
+					>
+						<div className="action-card-icon">
+							<i className="fas fa-tasks"></i>
+						</div>
+						<h4 className="action-card-title">Manage Expense</h4>
+						<p className="action-card-subtitle">Edit & delete</p>
+					</button>
+
+					{/* Expense Report Card */}
+					<button 
+						className="action-card"
+						onClick={() => navigate('/expense_report')}
+						title="View expense report"
+					>
+						<div className="action-card-icon">
+							<i className="fas fa-receipt"></i>
+						</div>
+						<h4 className="action-card-title">Expense Report</h4>
+						<p className="action-card-subtitle">Detailed analysis</p>
+					</button>
+				</div>
+			</div>
+
+			<ToastContainer />
 		</div>
 	);
 };

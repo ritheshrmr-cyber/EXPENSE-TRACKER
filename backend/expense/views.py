@@ -43,13 +43,13 @@ def add_expense(request):
         expense_cost = data.get('ExpenseCost')
         
         
-        # Validate user
+      
         try:
             user = UserDetail.objects.get(id=user_id)
         except UserDetail.DoesNotExist:
             return JsonResponse({'message': 'User not found'}, status=404)
         
-        # Create expense
+       
         expense = Expense.objects.create(
             UserId=user,
             ExpenseDate=expense_date,

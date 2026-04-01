@@ -2,6 +2,8 @@ import React, {useState} from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import {useNavigate} from 'react-router-dom';
+import './FormStyles.css';
+
 
 function Login() {
 	const navigate = useNavigate();
@@ -38,56 +40,56 @@ function Login() {
 		}
 	};
 	return (
-		<div className="container mt-5">
-			<div className="text-center mb-4">
-				<h1>
+		<div className="page-wrapper">
+			<div className="form-container">
+				<div className="form-title">
 					<i className="fas fa-user-plus"></i>Login
-				</h1>
-				<p className="text-primary">Access your Dashbord page</p>
+				</div>
+				<p className="form-subtitle">Access your dashboard page</p>
+				<form onSubmit={handleSubmit}>
+					<div className="form-group">
+						<label className="form-label">
+							<i className="fas fa-envelope"></i>Email
+						</label>
+						<div className="input-group">
+							<span className="input-group-text">
+								<i className="fas fa-envelope"></i>
+							</span>
+							<input
+								type="email"
+								className="form-control"
+								name="Email"
+								value={formData.Email}
+								onChange={handleChange}
+								required
+								placeholder="Enter your email"
+							/>
+						</div>
+					</div>
+					<div className="form-group">
+						<label className="form-label">
+							<i className="fas fa-lock"></i>Password
+						</label>
+						<div className="input-group">
+							<span className="input-group-text">
+								<i className="fas fa-lock"></i>
+							</span>
+							<input
+								type="password"
+								className="form-control"
+								name="Password"
+								value={formData.Password}
+								onChange={handleChange}
+								required
+								placeholder="Enter your password"
+							/>
+						</div>
+					</div>
+					<button type="submit" className="form-button btn-primary">
+						<i className="fas fa-sign-in-alt"></i>Login
+					</button>
+				</form>
 			</div>
-			<form
-				className="p-4 border rounded shadow mx-auto"
-				style={{maxWidth: '400px'}}
-				onSubmit={handleSubmit}
-			>
-				<div className="mb-3">
-					<label className="form-label"> Email</label>
-					<div className="input-group">
-						<span className="input-group-text">
-							<i className="fas fa-envelope"></i>
-						</span>
-						<input
-							type="email"
-							className="form-control"
-							name="Email"
-							value={formData.Email}
-							onChange={handleChange}
-							required
-							placeholder="Enter your email"
-						/>
-					</div>
-				</div>
-				<div className="mb-3">
-					<label className="form-label"> Password</label>
-					<div className="input-group">
-						<span className="input-group-text">
-							<i className="fas fa-lock"></i>
-						</span>
-						<input
-							type="password"
-							className="form-control"
-							name="Password"
-							value={formData.Password}
-							onChange={handleChange}
-							required
-							placeholder="Enter your password"
-						/>
-					</div>
-				</div>
-				<button type="submit" className="btn btn-primary w-100 mt-3">
-					<i className="fas fa-sign-in me-2"></i>Login in{' '}
-				</button>
-			</form>
 
 			<ToastContainer />
 		</div>

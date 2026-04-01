@@ -1,91 +1,126 @@
-import React from 'react';
-import {Link} from 'react-router-dom';
-import {useNavigate} from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import '../styles/Navbar.css';
 
 const Navbar = () => {
 	const navigate = useNavigate();
 	const userId = localStorage.getItem('userId');
+	const [isExpanded, setIsExpanded] = useState(false);
+
 	const handleLogout = () => {
 		localStorage.removeItem('userId');
 		navigate('/login');
 	};
-	return (
-		<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-			<div className="container">
-				<Link className="navbar-brand" to="#">
-					<i className="fas fa-wallet me-2"></i>Expense Tracker
-				</Link>
-				<button
-					className="navbar-toggler"
-					type="button"
-					data-bs-toggle="collapse"
-					data-target="#navbarSupportedContent"
-					aria-controls="navbarSupportedContent"
-					aria-expanded="false"
-					aria-label="Toggle navigation"
-				>
-					<span className="navbar-toggler-icon"></span>
-				</button>
 
-				<div className="collapse navbar-collapse" id="navbarSupportedContent">
-					<ul className="navbar-nav ms-auto">
-						<li className="nav-item active">
-							<Link className="nav-link" to="/">
-								<i className="fas fa-home me-1"></i>Home{' '}
-							</Link>
-						</li>
-						{userId ? (
-							<>
-								<li className="nav-item">
-									<Link className="nav-link" to="/dashboard">
-										<i className="fas fa-tachometer me-1"></i>Dashboard
-									</Link>
-								</li>
-								<li className="nav-item">
-									<Link className="nav-link" to="/add_expense">
-										<i className="fas fa-add me-1"></i>Add expense
-									</Link>
-								</li>
-								<li className="nav-item">
-									<Link className="nav-link" to="/manage_expense">
-										<i className="fas fa-tasks me-1"></i>Manage expense
-									</Link>
-								</li>
-								<li className="nav-item">
-									<Link className="nav-link" to="/expense_report">
-										<i className="fas fa-receipt me-1"></i>Expense Report
-									</Link>
-								</li>
-								<li className="nav-item">
-									<Link className="nav-link" to="/change_password">
-										<i className="fas fa-file-alt me-1"></i>Change password
-									</Link>
-								</li>
+	const handleSidebarEnter = () => {
+		setIsExpanded(true);
+	};
+
+	const handleSidebarLeave = () => {
+		setIsExpanded(false);
+	};
+
+	return (
+		<aside
+			className={`vertical-sidebar ${isExpanded ? 'expanded' : 'collapsed'}`}
+			onMouseEnter={handleSidebarEnter}
+			onMouseLeave={handleSidebarLeave}
+		>
+{/* Sidebar Header/Logo - Clickable */}
+		<Link to="/" className="sidebar-logo" title="Go to Home">
+			<i className="fas fa-wallet"></i>
+			<span className="logo-text">Expense Tracker</span>
+		</Link>
+
+			{/* Navigation Menu */}
+			<nav className="sidebar-menu">
+				<ul className="menu-list">
+					{userId ? (
+						<>
+							{/* Divider */}
+							<li className="menu-divider"></li>
+
+							{/* Dashboard Link */}
+							<li className="menu-item">
+								<Link to="/dashboard" className="menu-link" title="Dashboard">
+									<i className="fas fa-tachometer-alt"></i>
+									<span className="menu-text">Dashboard</span>
+								</Link>
+							</li>
+
+							{/* Add Expense Link */}
+							<li className="menu-item">
+								<Link to="/add_expense" className="menu-link" title="Add Expense">
+									<i className="fas fa-plus-circle"></i>
+									<span className="menu-text">Add Expense</span>
+								</Link>
+							</li>
+
+							{/* Manage Expense Link */}
+							<li className="menu-item">
+								<Link to="/manage_expense" className="menu-link" title="Manage Expenses">
+									<i className="fas fa-tasks"></i>
+									<span className="menu-text">Manage Expense</span>
+								</Link>
+							</li>
+
+							{/* Expense Report Link */}
+							<li className="menu-item">
+								<Link to="/expense_report" className="menu-link" title="Expense Report">
+									<i className="fas fa-receipt"></i>
+									<span className="menu-text">Expense Report</span>
+								</Link>
+							</li>
+
+							{/* Change Password Link */}
+							<li className="menu-item">
+								<Link to="/change_password" className="menu-link" title="Change Password">
+									<i className="fas fa-lock"></i>
+									<span className="menu-text">Change Password</span>
+								</Link>
+							</li>
+
+							{/* Divider */}
+							<li className="menu-divider"></li>
+
+							{/* Logout Button */}
+							<li className="menu-item">
 								<button
-									className="btn btn-danger btn-sm ms-2 "
+									className="menu-link logout-link"
 									onClick={handleLogout}
+									title="Logout"
 								>
-									<i className="fas fa-sign-out me-1"></i>Logout
+									<i className="fas fa-sign-out-alt"></i>
+									<span className="menu-text">Logout</span>
 								</button>
-							</>
-						) : (
-							<>
-								<li className="nav-item">
-									<Link className="nav-link" to="/signup">
-										<i className="fas fa-user-plus me-2"></i>Signup
-									</Link>
-								</li>
-								<li className="nav-item">
-									<Link className="nav-link" to="/login">
-										<i className="fas fa-sign-in-alt me-1"></i>Login
-									</Link>
-									</li>
-							</>
-						)}
-					</ul>
-				</div>
-			</div>
-		</nav>
+							</li>
+						</>
+					) : (
+						<>
+							{/* Divider */}
+							<li className="menu-divider"></li>
+
+							{/* Signup Link */}
+							<li className="menu-item">
+								<Link to="/signup" className="menu-link" title="Sign Up">
+									<i className="fas fa-user-plus"></i>
+									<span className="menu-text">Signup</span>
+								</Link>
+							</li>
+
+							{/* Login Link */}
+							<li className="menu-item">
+								<Link to="/login" className="menu-link" title="Login">
+									<i className="fas fa-sign-in-alt"></i>
+									<span className="menu-text">Login</span>
+								</Link>
+							</li>
+						</>
+					)}
+				</ul>
+			</nav>
+		</aside>
 	);
 };
 

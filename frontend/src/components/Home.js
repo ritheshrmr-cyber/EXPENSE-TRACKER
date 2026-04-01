@@ -1,31 +1,33 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
+import './FormStyles.css';
+
 
 function Home() {
 	const userId = localStorage.getItem('userId');
 	return (
-		<div className="container text-center mt-5">
-			<h1>
-				Welcome to <span className="text-primary">Daily expense tracker</span>
-			</h1>
-			<p className="lead">Track your daily expenses easily and efficently</p>
-			<div className="mt-4">
-				{userId ? (
-					<>
-						<Link to="/dashboard" className="btn btn-warning mx-2">
-							<i className="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+		<div className="page-wrapper">
+			<div className="form-container" style={{maxWidth: '600px', textAlign: 'center'}}>
+				<div className="form-title">
+					<i className="fas fa-wallet"></i>Daily Expense Tracker
+				</div>
+				<p className="form-subtitle">Track your daily expenses easily and efficiently</p>
+				<div style={{marginTop: '2.5rem', display: 'flex', flexDirection: 'column', gap: '1rem'}}>
+					{userId ? (
+						<Link to="/dashboard" className="form-button btn-primary">
+							<i className="fas fa-tachometer-alt"></i>Go to Dashboard
 						</Link>
-					</>
-				) : (
-					<>
-						<Link to="/signup" className="btn btn-primary me-2">
-							<i className="fas fa-user-plus me-2"></i>Sign up
-						</Link>
-						<Link to="/login" className="btn btn-success ">
-							<i className="fas fa-sign-in-alt me-2"></i>Login
-						</Link>
-					</>
-				)}
+					) : (
+						<>
+							<Link to="/signup" className="form-button btn-primary">
+								<i className="fas fa-user-plus"></i>Sign Up
+							</Link>
+							<Link to="/login" className="form-button btn-info">
+								<i className="fas fa-sign-in-alt"></i>Login
+							</Link>
+						</>
+					)}
+				</div>
 			</div>
 		</div>
 	);

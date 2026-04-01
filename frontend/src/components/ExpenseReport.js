@@ -2,6 +2,7 @@ import React, {useState, useEffect} from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import {useNavigate} from 'react-router-dom';
+import './FormStyles.css';
 
 const ExpenseReport = () => {
     const navigate = useNavigate();
@@ -29,97 +30,103 @@ const ExpenseReport = () => {
             }
         };
   return (
-  <div className="container mt-5">
-            <div className="text-center mb-4">
-                <h1>
-                    <i className="fas fa-file-invoice-dollar me-2"></i>Datewise Expense Report
-                </h1>
-                <p className="text-primary">Search and analyze your expenses between two dates</p>
-            </div>
-            <form
-                className="row g-3 "
-                onSubmit={handleSubmit}
-            >
-                <div className="col-md-4">
-                    <div className="input-group">
-                        <span className="input-group-text">
-                            <i className="fas fa-calendar-alt"></i>
-                        </span>
-                        <input
-                            type="date"
-                            className="form-control"
-                            name="fromdate"
-                            value={fromDate}
-                            onChange={(e)=>setFromData(e.target.value)}
-                            required
-                            placeholder="Enter your date"
-                        />
-                    </div>
-              </div>
-                <div className="col-md-4">
-                    <div className="input-group">
-                        <span className="input-group-text">
-                            <i className="fas fa-calendar-alt"></i>
-                        </span>
-                        <input
-                            type="date"
-                            className="form-control"
-                            name="todate"
-                            value={toDate}
-                            onChange={(e)=>setToData(e.target.value)}
-                            required
-                            placeholder="Enter your date"
-                        />
-                    </div>
-                </div>
-              <div className="col-md-4">
-                  <button type="submit" className="btn btn-primary w-100 ">
-                    <i className="fas fa-search me-2"></i>Find Expense
-                  </button></div>
-              
-             
-          </form>
-          <div className='mt-5'>
-          <table className="table table-striped table-bordered">
-					<thead className="table-dark text-center">
-						<tr>
-							<th>Id</th>
-							<th>Date</th>
-							<th>Item</th>
-							<th>Cost (₹)</th>
-						</tr>
-					</thead>
-					<tbody>
-						{expenses.length > 0 ? (
-							expenses.map((exp, index) => (
-								<tr key={exp.id}>
-									<td>{index + 1}</td>
-									<td>{exp.ExpenseDate}</td>
-									<td>{exp.ExpenseItem}</td>
-									<td>{exp.ExpenseCost}</td>
-								</tr>
-							))
-						) : (
-							<tr>
-								<td colspan="5" className="text-center text-muted">
-									<i className="fas fa-exclamation-circle me-2"></i>No Expense
-									Found
-								</td>
-							</tr>
-						)}
-                  </tbody>
-                  <tfoot>
-                      <tr >
-                          <td colSpan='3' className='text-end fw-bold'>GrandTotal:</td>
-                          <td className='fw-bold text-sucess'>₹{grandTotal}</td>
-                      </tr>
-                  </tfoot>
-              </table>
-            </div> 
-  
-            <ToastContainer />
+    <div className="page-wrapper">
+      <div className="form-container" style={{maxWidth: '100%', padding: '2rem'}}>
+        <div className="form-title">
+          <i className="fas fa-file-invoice-dollar"></i>Expense Report
         </div>
-  )
+        <p className="form-subtitle">Search and analyze your expenses between two dates</p>
+
+        <form onSubmit={handleSubmit} style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem', marginBottom: '2rem'}}>
+          <div className="form-group">
+            <label className="form-label">
+              <i className="fas fa-calendar-alt"></i>From Date
+            </label>
+            <div className="input-group">
+              <span className="input-group-text">
+                <i className="fas fa-calendar-alt"></i>
+              </span>
+              <input
+                type="date"
+                className="form-control"
+                name="fromdate"
+                value={fromDate}
+                onChange={(e) => setFromData(e.target.value)}
+                required
+                placeholder="Enter from date"
+              />
+            </div>
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">
+              <i className="fas fa-calendar-alt"></i>To Date
+            </label>
+            <div className="input-group">
+              <span className="input-group-text">
+                <i className="fas fa-calendar-alt"></i>
+              </span>
+              <input
+                type="date"
+                className="form-control"
+                name="todate"
+                value={toDate}
+                onChange={(e) => setToData(e.target.value)}
+                required
+                placeholder="Enter to date"
+              />
+            </div>
+          </div>
+
+          <div className="form-group" style={{display: 'flex', alignItems: 'flex-end'}}>
+            <button type="submit" className="form-button btn-primary" style={{width: '100%'}}>
+              <i className="fas fa-search"></i>Find Expenses
+            </button>
+          </div>
+        </form>
+
+        {expenses.length > 0 && (
+          <div className="table-container">
+            <table className="dark-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Item</th>
+                  <th>Cost (₹)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {expenses.map((exp, index) => (
+                  <tr key={exp.id}>
+                    <td>{index + 1}</td>
+                    <td>{exp.ExpenseDate}</td>
+                    <td className="text-left">{exp.ExpenseItem}</td>
+                    <td>{exp.ExpenseCost}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colSpan="3">Grand Total:</td>
+                  <td>₹{grandTotal}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        )}
+
+        {expenses.length === 0 && (fromDate || toDate) && (
+          <div className="empty-state">
+            <i className="fas fa-inbox"></i>
+            <p>No Expenses Found for the selected date range</p>
+          </div>
+        )}
+      </div>
+
+      <ToastContainer />
+    </div>
+  );
 }
 
 export default ExpenseReport;
